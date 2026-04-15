@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Catálogo — InnovaPrint</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#f1f5f9; --white:#fff; --dark:#0f172a; --dark-2:#020617;
+      --blue:#2563eb; --blue-dark:#1d4ed8; --blue-soft:#38bdf8;
+      --text:#334155; --muted:#64748b;
+      --shadow:0 20px 50px rgba(0,0,0,0.15); --radius:18px;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--dark); }
+    img { max-width:100%; display:block; }
+    a { text-decoration:none; }
+    ul { list-style:none; }
+
+    header {
+      position:sticky; top:0;
+      background:rgba(15,23,42,0.95); backdrop-filter:blur(10px);
+      color:#fff; padding:18px 60px;
+      display:flex; justify-content:space-between; align-items:center; gap:20px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.25); z-index:1000;
+    }
+    .brand { font-size:28px; font-weight:900; letter-spacing:-1px; color:#fff; text-decoration:none; }
+    nav { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+    .nav-wrapper { position:relative; }
+    .nav-toggle {
+      color:#fff; font-weight:700; font-size:15px;
+      background:var(--blue); padding:9px 22px; border-radius:50px;
+      cursor:pointer; border:none; font-family:'Poppins',sans-serif;
+      display:flex; align-items:center; gap:6px; transition:.3s;
+    }
+    .nav-toggle::after { content:"▾"; font-size:12px; }
+    .nav-toggle:hover { background:var(--blue-dark); }
+    .nav-dropdown {
+      position:absolute; top:calc(100% + 10px); left:0;
+      background:rgba(15,23,42,0.98); border-radius:14px;
+      padding:10px 0; min-width:190px;
+      box-shadow:0 20px 50px rgba(0,0,0,0.4);
+      opacity:0; pointer-events:none; transform:translateY(-10px);
+      transition:opacity .25s, transform .25s; z-index:999;
+    }
+    .nav-wrapper:hover .nav-dropdown,
+    .nav-wrapper:focus-within .nav-dropdown { opacity:1; pointer-events:all; transform:translateY(0); }
+    .nav-dropdown a {
+      display:block; padding:10px 22px;
+      color:#e2e8f0; font-weight:600; font-size:14px;
+      transition:.2s; border-left:3px solid transparent;
+    }
+    .nav-dropdown a:hover { color:var(--blue-soft); background:rgba(255,255,255,0.05); border-left-color:var(--blue-soft); }
+    #nav-carrito-btn {
+      display:none; align-items:center; gap:8px;
+      background:var(--blue); color:#fff !important;
+      padding:8px 18px; border-radius:50px;
+      font-weight:700; font-size:14px; font-family:'Poppins',sans-serif;
+      cursor:pointer; border:none; transition:.3s; position:relative;
+    }
+    #nav-carrito-btn:hover { background:var(--blue-dark); transform:translateY(-2px); }
+    .carrito-badge {
+      background:#ef4444; color:#fff; font-size:11px; font-weight:900;
+      width:20px; height:20px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      position:absolute; top:-8px; right:-8px;
+    }
+    .btn-inicio {
+      color:#94a3b8; font-weight:600; font-size:14px; background:none; border:none;
+      cursor:pointer; font-family:'Poppins',sans-serif; transition:.2s; padding:8px 12px;
+      text-decoration:none;
+    }
+    .btn-inicio:hover { color:var(--blue-soft); }
+
+    .page-hero {
+      background:#0a0a0a; color:#fff; text-align:center; padding:70px 20px;
+    }
+    .page-hero h1 { font-size:56px; font-weight:900; margin-bottom:15px; }
+    .page-hero p { max-width:700px; margin:0 auto; font-size:18px; opacity:.9; }
+
+    .catalogo-section { padding:80px 20px; }
+    .section-title { text-align:center; font-size:38px; font-weight:900; margin-bottom:10px; color:var(--dark); }
+    .section-sub { text-align:center; color:var(--muted); margin-bottom:50px; font-size:16px; }
+    .catalogo {
+      max-width:1200px; margin:0 auto;
+      display:grid; grid-template-columns:repeat(3,1fr); gap:30px;
+    }
+    .producto {
+      background:var(--white); padding:20px;
+      border-radius:var(--radius); box-shadow:var(--shadow); transition:.3s;
+      position:relative; overflow:hidden;
+    }
+    .producto:hover { transform:translateY(-10px) scale(1.03); }
+    .producto img { width:100%; height:240px; object-fit:cover; border-radius:12px; }
+    .nombre { margin-top:15px; font-size:18px; color:var(--dark); font-weight:700; }
+    .precio { margin-top:8px; color:var(--blue); font-weight:700; font-size:17px; }
+    .btn {
+      display:inline-block; margin-top:12px; padding:12px 18px;
+      border:none; border-radius:10px; background:var(--blue);
+      color:#fff; cursor:pointer; transition:.3s; font-weight:700;
+      font-family:'Poppins',sans-serif; font-size:14px;
+    }
+    .btn:hover { background:var(--blue-dark); }
+    .color-tip {
+      position:absolute; top:12px; right:12px;
+      background:rgba(15,23,42,0.85); color:#fff;
+      font-size:11px; font-weight:600; padding:5px 10px; border-radius:20px;
+      opacity:0; transition:.3s; pointer-events:none; backdrop-filter:blur(4px);
+    }
+    .producto:hover .color-tip { opacity:1; }
+
+    /* OVERLAY & MODAL */
+    .overlay-fondo {
+      display:none; position:fixed; inset:0;
+      background:rgba(0,0,0,0.5); backdrop-filter:blur(5px);
+      z-index:5000;
+    }
+    .overlay-fondo.activo { display:block; }
+    .modal-confirmar {
+      display:none; position:fixed; inset:0;
+      z-index:6000; justify-content:center; align-items:center;
+    }
+    .modal-confirmar.activo { display:flex; }
+    .modal-card {
+      background:var(--white); border-radius:24px; width:340px; max-width:92vw;
+      box-shadow:0 40px 100px rgba(0,0,0,0.35); overflow:hidden;
+      animation:slideUp .3s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes slideUp { from{transform:translateY(40px) scale(.95);opacity:0} to{transform:translateY(0) scale(1);opacity:1} }
+    .modal-img-wrap { width:100%; height:200px; overflow:hidden; position:relative; }
+    .modal-img-wrap img { width:100%; height:100%; object-fit:cover; }
+    .modal-img-wrap::after { content:""; position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,.4),transparent); }
+    .modal-body { padding:24px; }
+    .modal-body h3 { font-size:20px; font-weight:800; margin-bottom:4px; }
+    .modal-body .m-precio { color:var(--blue); font-weight:700; font-size:17px; margin-bottom:14px; }
+    .modal-body p { color:var(--text); font-size:14px; margin-bottom:22px; line-height:1.6; }
+    .modal-acciones { display:flex; gap:10px; }
+    .modal-acciones button {
+      flex:1; padding:13px; border:none; border-radius:14px;
+      font-weight:700; font-size:14px; cursor:pointer; transition:.25s; font-family:'Poppins',sans-serif;
+    }
+    .btn-confirmar { background:var(--blue); color:#fff; }
+    .btn-confirmar:hover { background:var(--blue-dark); transform:translateY(-2px); }
+    .btn-cancelar { background:#f1f5f9; color:var(--dark); }
+    .btn-cancelar:hover { background:#e2e8f0; }
+
+    /* CARRITO */
+    .carrito-panel {
+      display:none; position:fixed; top:50%; left:50%;
+      transform:translate(-50%,-50%) scale(.9);
+      width:420px; max-width:95vw; max-height:85vh;
+      background:var(--white); border-radius:28px;
+      box-shadow:0 40px 100px rgba(0,0,0,0.35);
+      z-index:6000; flex-direction:column; overflow:hidden; opacity:0;
+      transition:transform .3s cubic-bezier(.34,1.56,.64,1), opacity .3s;
+    }
+    .carrito-panel.abierto {
+      display:flex; transform:translate(-50%,-50%) scale(1); opacity:1;
+      animation:cartPop .35s cubic-bezier(.34,1.56,.64,1) forwards;
+    }
+    @keyframes cartPop { from{transform:translate(-50%,-50%) scale(.88);opacity:0} to{transform:translate(-50%,-50%) scale(1);opacity:1} }
+    .carrito-head { padding:22px 24px 18px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #f1f5f9; }
+    .carrito-head-left { display:flex; align-items:center; gap:10px; }
+    .carrito-head-left h2 { font-size:20px; font-weight:800; }
+    .carrito-head-left .items-count { background:var(--blue); color:#fff; font-size:12px; font-weight:700; padding:2px 8px; border-radius:50px; }
+    .btn-cerrar-carrito { width:34px; height:34px; border-radius:50%; border:none; background:#f1f5f9; cursor:pointer; font-size:16px; color:var(--muted); display:flex; align-items:center; justify-content:center; transition:.2s; }
+    .btn-cerrar-carrito:hover { background:#e2e8f0; color:var(--dark); transform:scale(1.1); }
+    .carrito-lista { flex:1; overflow-y:auto; padding:16px 24px; }
+    .carrito-lista::-webkit-scrollbar { width:4px; }
+    .carrito-lista::-webkit-scrollbar-thumb { background:#e2e8f0; border-radius:4px; }
+    .carrito-vacio { text-align:center; padding:50px 20px; color:var(--muted); }
+    .carrito-vacio .v-icon { font-size:52px; margin-bottom:12px; }
+    .carrito-vacio p { font-size:15px; }
+    .ci { display:flex; align-items:center; gap:14px; padding:14px 0; border-bottom:1px solid #f8fafc; }
+    .ci:last-child { border-bottom:none; }
+    .ci img { width:60px; height:60px; border-radius:12px; object-fit:cover; flex-shrink:0; }
+    .ci-data { flex:1; min-width:0; }
+    .ci-data .ci-nom { font-weight:700; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .ci-data .ci-sub { color:var(--muted); font-size:12px; margin-top:2px; }
+    .ci-data .ci-sub span { color:var(--blue); font-weight:700; }
+    .ci-controles { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+    .c-btn { width:28px; height:28px; border-radius:8px; border:1px solid #e2e8f0; background:#fff; font-size:14px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--dark); transition:.2s; }
+    .c-btn:hover { background:var(--blue); color:#fff; border-color:var(--blue); }
+    .c-cant { font-size:14px; font-weight:700; min-width:18px; text-align:center; }
+    .c-del { background:none; border:none; cursor:pointer; font-size:16px; color:#cbd5e1; transition:.2s; margin-left:4px; }
+    .c-del:hover { color:#ef4444; }
+    .carrito-pie { padding:18px 24px 22px; border-top:1px solid #f1f5f9; background:#fafafa; }
+    .total-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+    .total-row .total-label { font-size:15px; color:var(--muted); font-weight:600; }
+    .total-row .total-num { font-size:22px; font-weight:900; color:var(--dark); }
+    .total-row .total-num span { color:var(--blue); }
+    .btn-pedido { width:100%; padding:15px; border:none; border-radius:16px; background:linear-gradient(135deg,var(--blue),#1e40af); color:#fff; font-size:15px; font-weight:700; cursor:pointer; transition:.3s; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 8px 24px rgba(37,99,235,0.35); font-family:'Poppins',sans-serif; }
+    .btn-pedido:hover { transform:translateY(-3px); }
+    .btn-vaciar { width:100%; padding:10px; border:none; background:none; color:#cbd5e1; font-size:12px; cursor:pointer; margin-top:8px; transition:.2s; border-radius:10px; font-family:'Poppins',sans-serif; }
+    .btn-vaciar:hover { color:#ef4444; background:#fff5f5; }
+
+    .toast { position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(60px); background:var(--dark); color:#fff; padding:12px 22px; border-radius:50px; font-size:13px; font-weight:600; z-index:9000; transition:transform .4s cubic-bezier(.4,0,.2,1); white-space:nowrap; pointer-events:none; box-shadow:0 8px 24px rgba(0,0,0,0.25); }
+    .toast.visible { transform:translateX(-50%) translateY(0); }
+
+    footer { background:var(--dark-2); color:#fff; text-align:center; padding:32px 20px; font-size:15px; font-weight:600; }
+
+    @media(max-width:992px){ .catalogo { grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:768px){
+      header { flex-direction:column; align-items:flex-start; gap:12px; padding:18px 24px; }
+      .page-hero h1 { font-size:36px; }
+      .catalogo { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="brand">InnovaPrint</a>
+    <nav>
+      <div class="nav-wrapper">
+        <button class="nav-toggle">Menú</button>
+        <div class="nav-dropdown">
+          <a href="index.html">🏠 Inicio</a>
+          <a href="servicios.html">⚙️ Servicios</a>
+          <a href="catalogo.html">🛍️ Catálogo</a>
+          <a href="nosotros.html">💡 Nosotros</a>
+          <a href="contacto.html">📩 Contacto</a>
+        </div>
+      </div>
+      <button id="nav-carrito-btn" onclick="abrirCarrito()">
+        🛒 Carrito <span class="carrito-badge" id="badge">0</span>
+      </button>
+      <a href="index.html" class="btn-inicio">← Inicio</a>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <h1>Catálogo</h1>
+    <p>Productos personalizados con <strong>calidad profesional</strong>. Precios en pesos dominicanos.</p>
+  </section>
+
+  <section class="catalogo-section">
+    <h2 class="section-title">Nuestros Productos</h2>
+    <p class="section-sub">Escoge tu favorito y personalízalo a tu gusto</p>
+    <div class="catalogo">
+
+      <div class="producto">
+        <span class="color-tip">🎨 Disponible en Blanco y Azul</span>
+        <img src="https://i.postimg.cc/JhCHV3f9/Whats-App-Image-2026-04-09-at-10-55-01-PM.jpg" alt="T-shirt">
+        <div class="nombre">T-shirt</div>
+        <div class="precio">RD$700</div>
+        <button class="btn" onclick="abrirModal('T-shirt','RD$700','https://i.postimg.cc/JhCHV3f9/Whats-App-Image-2026-04-09-at-10-55-01-PM.jpg',700)">Comprar</button>
+      </div>
+
+      <div class="producto">
+        <img src="https://i.postimg.cc/BZz6fcDk/Whats-App-Image-2026-04-09-at-10-45-28-PM.jpg" alt="Bolsa">
+        <div class="nombre">Bolsa</div>
+        <div class="precio">RD$300 – 500</div>
+        <button class="btn" onclick="abrirModal('Bolsa','RD$300–500','https://i.postimg.cc/BZz6fcDk/Whats-App-Image-2026-04-09-at-10-45-28-PM.jpg',400)">Comprar</button>
+      </div>
+
+      <div class="producto">
+        <img src="https://i.postimg.cc/d3sfk7LC/Whats-App-Image-2026-04-09-at-10-45-28-PM-(1).jpg" alt="Taza">
+        <div class="nombre">Taza</div>
+        <div class="precio">RD$400 – 450</div>
+        <button class="btn" onclick="abrirModal('Taza','RD$400–450','https://i.postimg.cc/d3sfk7LC/Whats-App-Image-2026-04-09-at-10-45-28-PM-(1).jpg',425)">Comprar</button>
+      </div>
+
+      <div class="producto">
+        <img src="https://i.postimg.cc/QMMCr660/Whats-App-Image-2026-04-09-at-10-37-37-PM.jpg" alt="Termo">
+        <div class="nombre">Termo</div>
+        <div class="precio">RD$600 – 900</div>
+        <button class="btn" onclick="abrirModal('Termo','RD$600–900','https://i.postimg.cc/QMMCr660/Whats-App-Image-2026-04-09-at-10-37-37-PM.jpg',750)">Comprar</button>
+      </div>
+
+      <div class="producto">
+        <img src="https://i.postimg.cc/5y5bzv7Y/Whats-App-Image-2026-04-09-at-10-37-50-PM.jpg" alt="Gorra">
+        <div class="nombre">Gorra</div>
+        <div class="precio">RD$450 – 700</div>
+        <button class="btn" onclick="abrirModal('Gorra','RD$450–700','https://i.postimg.cc/5y5bzv7Y/Whats-App-Image-2026-04-09-at-10-37-50-PM.jpg',575)">Comprar</button>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="overlay-fondo" id="overlay" onclick="cerrarTodo()"></div>
+
+  <div class="modal-confirmar" id="modal">
+    <div class="modal-card">
+      <div class="modal-img-wrap"><img id="m-img" src="" alt=""></div>
+      <div class="modal-body">
+        <h3 id="m-nombre"></h3>
+        <div class="m-precio" id="m-precio"></div>
+        <p>¿Quieres añadir este producto a tu carrito?</p>
+        <div class="modal-acciones">
+          <button class="btn-confirmar" onclick="agregarAlCarrito()">Añadir al carrito</button>
+          <button class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="carrito-panel" id="carrito-panel">
+    <div class="carrito-head">
+      <div class="carrito-head-left">
+        <h2>Mi carrito</h2>
+        <span class="items-count" id="items-count">0</span>
+      </div>
+      <button class="btn-cerrar-carrito" onclick="cerrarCarrito()">✕</button>
+    </div>
+    <div class="carrito-lista" id="carrito-lista"></div>
+    <div class="carrito-pie">
+      <div class="total-row">
+        <span class="total-label">Total estimado</span>
+        <span class="total-num">RD$<span id="total-num">0</span></span>
+      </div>
+      <button class="btn-pedido" onclick="hacerPedido()">💬 Pedir por WhatsApp</button>
+      <button class="btn-vaciar" onclick="vaciarCarrito()">Vaciar carrito</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <footer>© 2026 <strong>InnovaPrint</strong> — Todos los derechos reservados</footer>
+
+  <script>
+    var carrito = [], productoActual = null;
+    function abrirModal(n,p,i,num){productoActual={nombre:n,precio:p,img:i,num:num};document.getElementById("m-img").src=i;document.getElementById("m-nombre").textContent=n;document.getElementById("m-precio").textContent=p;document.getElementById("modal").classList.add("activo");document.getElementById("overlay").classList.add("activo");}
+    function cerrarModal(){document.getElementById("modal").classList.remove("activo");document.getElementById("overlay").classList.remove("activo");productoActual=null;}
+    function agregarAlCarrito(){if(!productoActual)return;var e=null;for(var i=0;i<carrito.length;i++){if(carrito[i].nombre===productoActual.nombre){e=carrito[i];break;}}if(e){e.cantidad++;}else{carrito.push({nombre:productoActual.nombre,precio:productoActual.precio,img:productoActual.img,num:productoActual.num,cantidad:1});}cerrarModal();actualizarUI();toast("✅ "+productoActual.nombre+" añadido");}
+    function abrirCarrito(){renderLista();document.getElementById("carrito-panel").classList.add("abierto");document.getElementById("overlay").classList.add("activo");}
+    function cerrarCarrito(){document.getElementById("carrito-panel").classList.remove("abierto");document.getElementById("overlay").classList.remove("activo");}
+    function cerrarTodo(){cerrarModal();cerrarCarrito();}
+    function cambiarCantidad(idx,delta){carrito[idx].cantidad+=delta;if(carrito[idx].cantidad<=0)carrito.splice(idx,1);actualizarUI();renderLista();}
+    function eliminar(idx){carrito.splice(idx,1);actualizarUI();renderLista();}
+    function vaciarCarrito(){carrito=[];actualizarUI();renderLista();toast("🗑 Carrito vaciado");}
+    function renderLista(){var l=document.getElementById("carrito-lista");if(carrito.length===0){l.innerHTML='<div class="carrito-vacio"><div class="v-icon">🛍️</div><p>Tu carrito está vacío.<br>¡Elige un producto!</p></div>';return;}var h="";for(var i=0;i<carrito.length;i++){var it=carrito[i];h+='<div class="ci"><img src="'+it.img+'" alt="'+it.nombre+'"><div class="ci-data"><div class="ci-nom">'+it.nombre+'</div><div class="ci-sub">'+it.precio+' × '+it.cantidad+' = <span>RD$'+(it.num*it.cantidad)+'</span></div></div><div class="ci-controles"><button class="c-btn" onclick="cambiarCantidad('+i+',-1)">−</button><span class="c-cant">'+it.cantidad+'</span><button class="c-btn" onclick="cambiarCantidad('+i+',1)">+</button><button class="c-del" onclick="eliminar('+i+')">🗑</button></div></div>';}l.innerHTML=h;}
+    function actualizarUI(){var t=0,ti=0;for(var i=0;i<carrito.length;i++){t+=carrito[i].num*carrito[i].cantidad;ti+=carrito[i].cantidad;}document.getElementById("total-num").textContent=t;document.getElementById("items-count").textContent=ti;document.getElementById("badge").textContent=ti;document.getElementById("nav-carrito-btn").style.display=ti>0?"flex":"none";if(ti===0)cerrarCarrito();}
+    function hacerPedido(){if(carrito.length===0)return;var t=0,l="";for(var i=0;i<carrito.length;i++){t+=carrito[i].num*carrito[i].cantidad;l+="• "+carrito[i].nombre+" x"+carrito[i].cantidad+" — RD$"+(carrito[i].num*carrito[i].cantidad)+"\n";}var msg=encodeURIComponent("Hola InnovaPrint! 👋\nMe gustaría hacer el siguiente pedido:\n\n"+l+"\n💰 Total estimado: RD$"+t+"\n\nPor favor confirmame disponibilidad. ¡Gracias!");window.open("https://wa.me/8492640185?text="+msg,"_blank");}
+    var toastTmr;
+    function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("visible");clearTimeout(toastTmr);toastTmr=setTimeout(function(){t.classList.remove("visible");},2600);}
+  </script>
+</body>
+</html>
